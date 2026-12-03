@@ -1,7 +1,7 @@
 
 <div align="center">
 
-# 🎬 CinemaBook
+# 🎬 CineBook
 
 ### Cinema Booking & Management System
 
@@ -138,7 +138,7 @@ documentation, integration, and code reviews.
 
 ## 📂 Documentation
 
-- Project Proposal Presentation
+- [Project Proposal Presentation](docs/CineBook_Project_Proposal_Final.pptx)
 - System Design and Class Relationships
 - Project Blueprint
 - Testing Documentation
