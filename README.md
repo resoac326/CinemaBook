@@ -113,11 +113,11 @@ the fundamental concepts of OOP.
 
 ## 👥 Development Team
 
-| Member | Responsibility |
-|---|---|
-| Member 1 - Name | Movies, halls and showtimes |
-| Rayene Arfaoui | Customers, seats and bookings |
-| Member 3 - Name | Tickets, payments and reports |
+| ID | Member | Responsibility |
+|---|---|---|
+| YY-NNNN | Member 1 - Name | Movies, halls and showtimes |
+| 25-0747 | Rayene Arfaoui | Customers, seats and bookings |
+| YY-NNNN | Member 3 - Name | Tickets, payments and reports |
 
 All members contribute to development, testing,
 documentation, integration, and code reviews.
