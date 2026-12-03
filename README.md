@@ -115,7 +115,7 @@ the fundamental concepts of OOP.
 
 | ID | Member | Responsibility |
 |---|---|---|
-| YY-NNNN | Member 1 - Name | Movies, halls and showtimes |
+| 24-0278 | Ahmed Alswafi | Movies, halls and showtimes |
 | 25-0747 | Rayene Arfaoui | Customers, seats and bookings |
 | YY-NNNN | Member 3 - Name | Tickets, payments and reports |
 
