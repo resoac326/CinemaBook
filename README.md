@@ -1,7 +1,7 @@
 
 <div align="center">
 
-# 🎬 CineBook
+# 🎬 CinemaBook
 
 ### Cinema Booking & Management System
 
