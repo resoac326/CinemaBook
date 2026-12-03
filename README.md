@@ -117,7 +117,7 @@ the fundamental concepts of OOP.
 |---|---|---|
 | 24-0278 | Ahmed Alswafi | Movies, halls and showtimes |
 | 25-0747 | Rayene Arfaoui | Customers, seats and bookings |
-| YY-NNNN | Member 3 - Name | Tickets, payments and reports |
+| 24-0206 | Malik Al-isaee | Tickets, payments and reports |
 
 All members contribute to development, testing,
 documentation, integration, and code reviews.
