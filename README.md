@@ -113,11 +113,11 @@ the fundamental concepts of OOP.
 
 ## 👥 Development Team
 
-| Member | Responsibility |
-|---|---|
-| Member 1 - Name | Movies, halls and showtimes |
-| Member 2 - Name | Customers, seats and bookings |
-| Member 3 - Name | Tickets, payments and reports |
+| ID | Member | Responsibility |
+|---|---|---|
+| 24-0278 | Ahmed Alswafi | Movies, halls and showtimes |
+| 25-0747 | Rayene Arfaoui | Customers, seats and bookings |
+| 24-0206 | Malik Al-isaee | Tickets, payments and reports |
 
 All members contribute to development, testing,
 documentation, integration, and code reviews.
@@ -138,7 +138,7 @@ documentation, integration, and code reviews.
 
 ## 📂 Documentation
 
-- Project Proposal Presentation
+- [Project Proposal Presentation](docs/CineBook_Project_Proposal.pptx)
 - System Design and Class Relationships
 - Project Blueprint
 - Testing Documentation
