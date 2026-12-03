@@ -138,7 +138,7 @@ documentation, integration, and code reviews.
 
 ## 📂 Documentation
 
-- [Project Proposal Presentation](docs/CineBook_Project_Proposal_Final.pptx)
+- [Project Proposal Presentation](docs/CineBook_Project_Proposal.pptx)
 - System Design and Class Relationships
 - Project Blueprint
 - Testing Documentation
