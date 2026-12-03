@@ -116,7 +116,7 @@ the fundamental concepts of OOP.
 | Member | Responsibility |
 |---|---|
 | Member 1 - Name | Movies, halls and showtimes |
-| Member 2 - Name | Customers, seats and bookings |
+| Rayene Arfaoui | Customers, seats and bookings |
 | Member 3 - Name | Tickets, payments and reports |
 
 All members contribute to development, testing,
