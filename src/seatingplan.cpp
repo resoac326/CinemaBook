@@ -82,16 +82,6 @@ O = Available | X = Booked | * = Selected
 
 
 
-int main() {
-    char hall_a_seats[4][5] = {{'O', 'O', 'O', 'O', 'O'},
-                               {'O', 'O', 'X', 'O', 'O'},
-                               {'O', 'O', 'O', 'O', 'O'},
-                               {'O', 'O', 'X', 'O', 'O'}
-                              };
-    
-                        
-    
-    Seats hall_a;
     hall_a.print_seats(hall_a_seats);
     
     
