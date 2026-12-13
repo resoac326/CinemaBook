@@ -1,99 +1,46 @@
+#include "SeatingPlan.h"
 #include <iostream>
-#include <iomanip>
+#include <string>
 
 using namespace std;
 
-// void print_seats(char arr[4][5], char a) {
-//     string s = "ABCD";
-//     cout << setw(16) << "[screen]" << endl;
-//     for(int i = 0; i < 4; i++) {
-//         cout << setw(5) << s[i] << setw(2) << "| ";
-//         for(int j = 0; j < 5; j++) {
-//             if (j < 4)
-//                 cout << left << setw(5) << arr[i][j];
-//             else
-//                 cout << arr[i][j] << " ";
-//         }
-//     }
-// }
+SeatingPlan::SeatingPlan() {
+    clear();
+}
 
-class Customer{
-    public:
-    string name;
-    string email;    
-};
-
-class Seats {
-    public:
-    char seating[4][5];
-    Seats() {
-        
-    }
-    void print_seats(char arr[4][5]) {
-        string s = "ABCD";
-        cout << "               [screen]" << endl;
-        cout << "         ";
-        for (int j = 1; j <= 5; j++) {
-            cout << left << setw(5) << j;
+void SeatingPlan::clear() {
+    for (int row = 0; row < 4; row++) {
+        for (int column = 0; column < 6; column++) {
+            booked[row][column] = false;
         }
-        cout << endl;
-        cout << "       +-----------------------+" << endl;
-    
-        // Seats
-        for (int i = 0; i < 4; i++) {
-            cout << right << setw(5) << s[i] << "  | ";
-            for (int j = 0; j < 5; j++) {
-                if (j < 4)
-                    cout << left << setw(5) << arr[i][j];
-                else
-                    cout << arr[i][j] << " ";
+    }
+}
+
+void SeatingPlan::display() const {
+    cout << "    SCREEN\n    1 2 3 4 5 6\n";
+    for (int row = 0; row < 4; row++) {
+        char letter = 'A' + row;
+        cout << letter << " |";
+        for (int column = 0; column < 6; column++) {
+            if (booked[row][column]) {
+                cout << " X";
+            } else {
+                cout << " O";
             }
-    
-            cout << "|" << endl;
         }
-    
-        cout << "       +-----------------------+" << endl;
-        cout << "O = Available | X = Booked | * = Selected\n\n\n";
+        cout << '\n';
     }
-};
+    cout << "O = avaliable, X = booked\n";
+}
 
-
-/*
-
-================== Hall B ==================
-
-Movie: {Name} | {Date} | {Time}
-
-               [screen]
-            
-         1    2    3    4    5  
-       +-----------------------+
-    A  | 0    0    0    0    0 |
-    B  | 0    0    0    0    0 |
-    C  | 0    0    0    0    0 |
-    D  | 0    0    0    0    0 |
-       +-----------------------+ 
-
-O = Available | X = Booked | * = Selected
-=============================================
-
-
-*/
-
-
-
-int main() {
-    char hall_a_seats[4][5] = {{'O', 'O', 'O', 'O', 'O'},
-                               {'O', 'O', 'X', 'O', 'O'},
-                               {'O', 'O', 'O', 'O', 'O'},
-                               {'O', 'O', 'X', 'O', 'O'}
-                              };
-    
-                        
-    
-    Seats hall_a;
-    hall_a.print_seats(hall_a_seats);
-    
-    
-    
+int SeatingPlan::bookedCount() const {
+    int count = 0;
+    for (int row = 0; row < 4; row++) {
+        for (int column = 0; column < 6; column++) {
+            if (booked[row][column]) {
+                count++;
+            }
+        }
+    }
+    return count;
 }
