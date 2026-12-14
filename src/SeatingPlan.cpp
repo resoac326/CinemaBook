@@ -44,3 +44,14 @@ int SeatingPlan::bookedCount() const {
     }
     return count;
 }
+
+void SeatingPlan::checkAvailable(int row, int column) const {
+    if (booked[row][column]) {
+        throw string("That seat is already booked.");
+    }
+}
+
+void SeatingPlan::reserve(int row, int column) {
+    checkAvailable(row, column);
+    booked[row][column] = true;
+}

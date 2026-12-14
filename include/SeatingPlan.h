@@ -10,6 +10,8 @@ public:
     void clear();
     void display() const;
     int bookedCount() const;
+    void checkAvailable(int row, int column) const;
+    void reserve(int row, int column);
 };
 
 #endif
