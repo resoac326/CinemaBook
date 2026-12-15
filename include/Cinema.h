@@ -29,6 +29,7 @@ private:
 public:
     Screening& screening(int hall, int slot);
     bool listScreenings() const;
+    void addScreening(const std::string& title, int hall, int start, int duration);
 };
 
 #endif
