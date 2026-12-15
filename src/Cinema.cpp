@@ -63,3 +63,34 @@ bool Cinema::listScreenings() const {
     }
     return found;
 }
+
+void Cinema::addScreening(const string& title, int hall, int start, int duration) {
+    int end = start + duration;
+    if (end > 1440) {
+        cout << "A screening cannot run past midnight.\n";
+        return;
+    }
+
+    int freeSlot = 0;
+    for (int slot = 1; slot <= 5; slot++) {
+        if (!screening(hall, slot).isScheduled()) {
+            freeSlot = slot;
+            break;
+        }
+    }
+    if (freeSlot == 0) {
+        cout << "This hall is full. It has five screenings.\n";
+        return;
+    }
+
+    for (int slot = 1; slot <= 5; slot++) {
+        const Screening& other = screening(hall, slot);
+        if (other.isScheduled() && start < other.getEnd() && other.getStart() < end) {
+            throw string("Screenings overlap  in this hall.");
+        }
+    }
+
+    screening(hall, freeSlot).schedule(title, start, end);
+    cout << "Added " << title << " to hall " << hall << ", slot " << freeSlot
+         << " (" << clockTime(start) << "-" << clockTime(end) << ").\n";
+}
