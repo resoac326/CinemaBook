@@ -37,13 +37,9 @@ the fundamental concepts of OOP.
 - Movie management and browsing
 - Cinema hall and showtime scheduling
 - Interactive console-based seat selection
-- Customer registration and management
-- Ticket booking and cancellation
-- Standard, Student, and VIP ticket categories
-- Simulated payment processing
+- Ticket booking
 - Ticket and receipt generation
 - Sales reports and statistics
-- Persistent data storage using CSV files
 
 ## 🖥️ System Interface Prototype
 
@@ -65,50 +61,38 @@ the fundamental concepts of OOP.
   Select an option:
 ```
 
-## 🧩 Proposed System Classes
+## 🧩 System Classes
 
 | Class | Responsibility |
 |---|---|
-| Movie | Stores movie information |
-| Hall | Manages cinema hall layout |
-| Showtime | Connects movies, halls, and schedules |
-| Seat | Represents an individual seat |
-| SeatingPlan | Tracks seat availability per showtime |
-| Customer | Manages customer information |
-| Booking | Stores reservation details and status |
-| Ticket | Abstract base class for tickets |
-| StandardTicket | Handles standard ticket pricing |
-| StudentTicket | Handles student ticket pricing |
-| VIPTicket | Handles VIP ticket pricing |
-| Payment | Manages simulated payment transactions |
-| CinemaManager | Manages movies and schedules |
-| BookingManager | Coordinates booking operations |
-| ReportManager | Generates sales reports |
-| Storage | Handles data loading and saving |
+| `Cinema` | Stores the schedule for three halls, each with five screening slots. It lists screenings and checks for overlapping times before adding a screening to a hall. |
+| `Screening` | Stores the movie title, start time, end time, and seating plan for one showing. An empty title means the slot is free. |
+| `SeatingPlan` | Tracks seats A1–D6 using `bool booked[4][6]`. It displays the seat map, checks availability, reserves seats, and counts bookings for one screening. |
+| `Ticket` | Defines the abstract ticket interface through the pure virtual function `printTicket()`. |
+| `CinemaTicket` | Inherits from `Ticket` and prints the movie title, hall, start time, seat code, and ticket price of **3.500 OMR**. |
+
+The menus and reports use functions. `adminMenu()` handles admin access and scheduling. `guestMenu()` handles guest bookings. `removeScreening()` frees a screening slot only when it has zero booked seats. `showReport()` counts booked seats and calculates total sales.
 
 ## 🧠 OOP Concepts
 
-| Concept | Proposed Implementation |
+| Concept | Implementation in CineBook |
 |---|---|
-| Classes and Objects | Movies, customers, bookings and tickets |
-| Encapsulation | Private attributes and public methods |
-| Constructors | Initialization of objects |
-| Destructors | Proper object and resource cleanup |
-| Abstraction | Abstract Ticket base class |
-| Inheritance | Standard, Student and VIP ticket classes |
-| Polymorphism | Virtual calculatePrice() method |
-| Composition | Showtime owns its SeatingPlan |
-| Operator Overloading | Comparing seats using operator== |
-| Pointers | Polymorphic ticket objects |
-| Exception Handling | Invalid inputs and booking errors |
-| Modular Design | Separate header and source files |
+| Classes and objects | `main()` creates one `Cinema` object and passes it to both menus. Bookings stay available to the program when users switch roles. |
+| Encapsulation | `SeatingPlan` keeps its `booked` array private. Other parts of the program use public methods such as `checkAvailable()`, `reserve()`, and `bookedCount()`. |
+| Constructors | `SeatingPlan()` starts all 24 seats as available. The `CinemaTicket` constructor initializes the movie title, hall, time, and seat printed on the ticket. |
+| Destructors | `Ticket` declares a virtual destructor. The local `CinemaTicket` object is destroyed automatically when the booking function ends. The seat remains booked in the screening’s seating plan. |
+| Abstraction | `Ticket` declares `printTicket()` as a pure virtual function. The booking code uses this interface to request a printed ticket. |
+| Inheritance | `CinemaTicket` publicly inherits from `Ticket` and provides its own `printTicket()` implementation. |
+| Polymorphism | `Ticket& ticket = receipt;` binds a `Ticket` reference to a `CinemaTicket` object. Calling `ticket.printTicket()` runs the `CinemaTicket` override. |
+| Composition | A `Cinema` contains its `Screening` objects, and each `Screening` owns a `SeatingPlan`. Seat A4 can therefore be booked for the 18:00 screening and still be free for the 20:00 screening. |
+| Exception handling | Selecting an already-booked seat or adding an overlapping screening in the same hall throws a `std::string` message. The relevant menu catches the message, displays it, and lets the user try again. |
+| Modular design | Header files (`.h`) declare classes and shared functions. Source files (`.cpp`) implement them, and `main.cpp` connects the admin and guest menus. |
 
 ## 🛠️ Technologies
 
 - C++17
 - Object-Oriented Programming
 - Standard Template Library (STL)
-- File Handling and CSV
 - Git and GitHub
 
 ## 👥 Development Team
@@ -127,11 +111,10 @@ documentation, integration, and code reviews.
 - [x] Select the project idea
 - [x] Define system requirements
 - [x] Prepare initial presentation
-- [ ] Finalize class relationships
-- [ ] Implement core classes
-- [ ] Implement booking functionality
-- [ ] Implement tickets and payments
-- [ ] Implement file handling
+- [x] Finalize class relationships
+- [x] Implement core classes
+- [x] Implement booking functionality
+- [x] Implement tickets
 - [ ] Integrate all system modules
 - [ ] Test and debug the application
 - [ ] Final documentation and submission
