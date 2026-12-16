@@ -51,7 +51,7 @@ bool Cinema::listScreenings() const {
         for (int slot = 0; slot < 5; slot++) {
             const Screening& show = screenings[hall][slot];
             if (show.isScheduled()) {
-                cout << "Hal " << hall + 1 << " | Slot " << slot + 1 << " | "
+                cout << "Hall " << hall + 1 << " | Slot " << slot + 1 << " | "
                      << show.getTitle() << " | " << clockTime(show.getStart())
                      << "-" << clockTime(show.getEnd()) << '\n';
                 found = true;
@@ -86,7 +86,7 @@ void Cinema::addScreening(const string& title, int hall, int start, int duration
     for (int slot = 1; slot <= 5; slot++) {
         const Screening& other = screening(hall, slot);
         if (other.isScheduled() && start < other.getEnd() && other.getStart() < end) {
-            throw string("Screenings overlap  in this hall.");
+            throw string("Screenings overlap in this hall.");
         }
     }
 
