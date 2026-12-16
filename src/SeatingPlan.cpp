@@ -30,7 +30,7 @@ void SeatingPlan::display() const {
         }
         cout << '\n';
     }
-    cout << "O = avaliable, X = booked\n";
+    cout << "O = available, X = booked\n";
 }
 
 int SeatingPlan::bookedCount() const {

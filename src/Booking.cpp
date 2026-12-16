@@ -48,7 +48,7 @@ static void bookOneSeat(Cinema& cinema) {
     int column = code[1] - '1';
     plan.checkAvailable(row, column);
     cout << "Seat " << code << " costs " << formatPrice(TicketPriceBaisa) << ".\n";
-    if (readNumber("Confirm  booking? (1 yes, 0 back): ", 0, 1) != 1) {
+    if (readNumber("Confirm booking? (1 yes, 0 back): ", 0, 1) != 1) {
         return;
     }
 
@@ -75,4 +75,19 @@ void guestMenu(Cinema& cinema) {
             }
         }
     }
+}
+
+void removeScreening(Cinema& cinema) {
+    int hall;
+    int slot;
+    if (!chooseScreening(cinema, hall, slot)) {
+        return;
+    }
+    Screening& show = cinema.screening(hall, slot);
+    if (show.seatingPlan().bookedCount() > 0) {
+        cout << "This screening has booked seats and must stay on the schedule.\n";
+        return;
+    }
+    show.clear();
+    cout << "Removed screening from hall " << hall << ", slot " << slot << ".\n";
 }

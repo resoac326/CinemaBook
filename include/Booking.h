@@ -4,5 +4,6 @@
 #include "Cinema.h"
 
 void guestMenu(Cinema& cinema);
+void removeScreening(Cinema& cinema);
 
 #endif
