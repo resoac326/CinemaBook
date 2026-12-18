@@ -99,9 +99,9 @@ The menus and reports use functions. `adminMenu()` handles admin access and sche
 
 | ID | Member | Responsibility |
 |---|---|---|
-| 24-0278 | Ahmed Alswafi | Movies, halls and showtimes |
-| 25-0747 | Rayene Arfaoui | Customers, seats and bookings |
-| 24-0206 | Malik Al-isaee | Tickets, payments and reports |
+| 24-0278 | Ahmed Alswafi | Admin login and screening schedules |
+| 25-0747 | Rayene Arfaoui | Seat booking, screening removal  |
+| 24-0206 | Malik Al-isaee | Tickets, pricing, reports and main menu |
 
 All members contribute to development, testing,
 documentation, integration, and code reviews.
@@ -115,9 +115,9 @@ documentation, integration, and code reviews.
 - [x] Implement core classes
 - [x] Implement booking functionality
 - [x] Implement tickets
-- [ ] Integrate all system modules
-- [ ] Test and debug the application
-- [ ] Final documentation and submission
+- [x] Integrate all system modules
+- [x] Test and debug the application
+- [x] Final documentation and submission
 
 ## 📂 Documentation
 
@@ -128,7 +128,7 @@ documentation, integration, and code reviews.
 
 ## 📌 Project Status
 
-🚧 Currently under development.
+✅ Project completed.
 
 This repository is maintained as part of the
 Object-Oriented Programming Fundamentals course.
