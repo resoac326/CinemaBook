@@ -8,7 +8,7 @@
 ![Language](https://img.shields.io/badge/Language-C%2B%2B17-blue)
 ![Project](https://img.shields.io/badge/Project-OOP-purple)
 ![Team](https://img.shields.io/badge/Team-3%20Members-green)
-![Status](https://img.shields.io/badge/Status-%20Completed-green)
+![Status](https://img.shields.io/badge/Status-%20Completed-darkgreen)
 
 **German University of Technology in Oman**
 
